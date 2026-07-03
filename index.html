@@ -1,0 +1,1573 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teaching Feedback Hub — результаты опросов студентов</title>
+
+  <style>
+    :root {
+      --navy: #102a43;
+      --navy-dark: #081d31;
+      --blue: #1d5fa7;
+      --blue-light: #eaf2fb;
+      --accent: #2d7d6f;
+      --text: #243b53;
+      --muted: #627d98;
+      --line: #d9e2ec;
+      --bg: #f5f8fb;
+      --white: #ffffff;
+      --warning: #b7791f;
+      --shadow: 0 14px 36px rgba(16, 42, 67, 0.10);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.5;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: var(--navy-dark);
+      color: #dce6f1;
+      font-size: 13px;
+    }
+
+    .topbar-inner {
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .topbar-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #57c785;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      min-height: 74px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-mark {
+      width: 39px;
+      height: 39px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      box-shadow: 0 8px 18px rgba(16, 42, 67, 0.18);
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      margin-top: 1px;
+      letter-spacing: 0;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-status {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .logout-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--navy);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-weight: 800;
+      display: none;
+    }
+
+    .logout-btn.visible {
+      display: inline-flex;
+    }
+
+    .role-select {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 10px 12px;
+      outline: none;
+    }
+
+    .hero {
+      background:
+        radial-gradient(circle at 84% 8%, rgba(67, 130, 191, 0.25), transparent 28%),
+        linear-gradient(135deg, var(--navy-dark), var(--navy));
+      color: #fff;
+      padding: 74px 0 64px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      font-size: 13px;
+      color: #dcecff;
+    }
+
+    .hero h1 {
+      margin: 17px 0 16px;
+      max-width: 720px;
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1.06;
+      letter-spacing: -1.8px;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 690px;
+      color: #d7e5f5;
+      font-size: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 13px 18px;
+      font-weight: 700;
+      transition: 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: #fff;
+      color: var(--navy);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(0,0,0,0.18);
+    }
+
+    .btn-outline {
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.45);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.11);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: var(--radius);
+      padding: 26px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-card h3 {
+      margin: 0 0 17px;
+      font-size: 16px;
+    }
+
+    .hero-stat {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      padding: 15px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.18);
+    }
+
+    .hero-stat:last-child {
+      border-bottom: 0;
+    }
+
+    .hero-stat strong {
+      font-size: 27px;
+      line-height: 1;
+    }
+
+    .hero-stat span {
+      color: #d7e5f5;
+      font-size: 13px;
+      text-align: right;
+    }
+
+    .section {
+      padding: 78px 0;
+    }
+
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 30px;
+    }
+
+    .section-kicker {
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      color: var(--navy);
+      margin: 8px 0 10px;
+      font-size: clamp(28px, 3vw, 38px);
+      letter-spacing: -0.8px;
+      line-height: 1.16;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .problem-grid,
+    .benefits-grid,
+    .steps-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .problem-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .benefits-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .steps-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .info-card,
+    .benefit-card,
+    .step-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 5px 16px rgba(16, 42, 67, 0.04);
+    }
+
+    .info-card .icon,
+    .benefit-card .icon {
+      width: 42px;
+      height: 42px;
+      background: var(--blue-light);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    .info-card h3,
+    .benefit-card h3,
+    .step-card h3 {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-size: 17px;
+    }
+
+    .info-card p,
+    .benefit-card p,
+    .step-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .audience-strip {
+      background: var(--navy);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 31px;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .audience-strip h2 {
+      color: #fff;
+      margin: 0;
+      font-size: 28px;
+    }
+
+    .audience-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .audience-tag {
+      border: 1px solid rgba(255,255,255,0.24);
+      color: #e9f2fb;
+      background: rgba(255,255,255,0.07);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .step-number {
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .directory {
+      background: #edf3f8;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .auth-panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 23px;
+    }
+
+    .auth-panel[hidden],
+    .search-panel[hidden] {
+      display: none;
+    }
+
+    .auth-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .auth-note {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .auth-login-btn {
+      min-height: 44px;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-weight: 800;
+    }
+
+    .search-panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1.5fr 0.7fr 0.7fr;
+      gap: 12px;
+      box-shadow: var(--shadow);
+      margin-bottom: 23px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .field input,
+    .field select {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      outline: none;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(29, 95, 167, 0.12);
+    }
+
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .teacher-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      min-height: 244px;
+      transition: 0.2s ease;
+    }
+
+    .teacher-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+      border-color: #b8cbe0;
+    }
+
+    .teacher-top {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .avatar {
+      min-width: 45px;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .teacher-name {
+      margin: 0;
+      color: var(--navy);
+      font-size: 17px;
+      line-height: 1.2;
+    }
+
+    .teacher-role,
+    .teacher-course {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .rating-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 19px 0 11px;
+    }
+
+    .rating-value {
+      color: var(--navy);
+      font-size: 29px;
+      font-weight: 800;
+    }
+
+    .rating-label {
+      color: var(--muted);
+      font-size: 12px;
+      text-align: right;
+    }
+
+    .progress {
+      height: 7px;
+      background: #e9eff5;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress > span {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: inherit;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 18px;
+    }
+
+    .responses {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .view-btn {
+      background: var(--blue-light);
+      color: var(--blue);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .view-btn:hover {
+      background: #dceafa;
+    }
+
+    .empty-state {
+      padding: 32px;
+      border: 1px dashed #a9bfd4;
+      border-radius: 12px;
+      background: #fff;
+      text-align: center;
+      color: var(--muted);
+      grid-column: 1 / -1;
+    }
+
+    .faq-wrap {
+      max-width: 900px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      border: none;
+      background: #fff;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .faq-question span:last-child {
+      font-size: 23px;
+      color: var(--blue);
+      font-weight: 400;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease;
+      color: var(--muted);
+    }
+
+    .faq-answer p {
+      margin: 0;
+      padding: 0 20px 18px;
+      font-size: 14px;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 240px;
+    }
+
+    .cta {
+      background: linear-gradient(135deg, #eaf2fb, #f7fafc);
+    }
+
+    .cta-box {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 42px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .cta-box h2 {
+      margin-top: 0;
+    }
+
+    .cta-box p {
+      margin: 0 auto 22px;
+      max-width: 670px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .cta-box .btn {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .cta-box .btn:hover {
+      background: var(--navy-dark);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      background: var(--navy-dark);
+      color: #b9c8d7;
+      padding: 23px 0;
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 21, 35, 0.58);
+      display: none;
+      place-items: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal.open {
+      display: grid;
+    }
+
+    .modal-content {
+      width: min(720px, 100%);
+      max-height: min(760px, 92vh);
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 16px;
+      padding: 26px;
+      position: relative;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .modal-header {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 17px;
+      margin-bottom: 18px;
+      padding-right: 26px;
+    }
+
+    .modal-header h3 {
+      margin: 0 0 5px;
+      color: var(--navy);
+      font-size: 22px;
+    }
+
+    .modal-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .modal-stat {
+      padding: 17px;
+      border-radius: 12px;
+      background: var(--blue-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .modal-stat strong {
+      color: var(--navy);
+      font-size: 34px;
+    }
+
+    .modal-stat span {
+      color: var(--muted);
+      font-size: 13px;
+      text-align: right;
+    }
+
+    .review-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .review {
+      border-left: 3px solid var(--accent);
+      background: #f8fbfd;
+      padding: 14px 15px;
+      border-radius: 0 10px 10px 0;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .privacy-note {
+      margin-top: 20px;
+      padding: 12px 14px;
+      border: 1px solid #eed9a4;
+      background: #fffaf0;
+      color: #755c1b;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .audience-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .problem-grid,
+      .teacher-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .benefits-grid,
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(100% - 28px, 1160px);
+      }
+
+      .topbar-inner,
+      .nav,
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 10px 0;
+      }
+
+      .nav {
+        min-height: auto;
+      }
+
+      .nav-actions {
+        width: 100%;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .role-select {
+        width: 100%;
+      }
+
+      .hero {
+        padding: 54px 0 48px;
+      }
+
+      .hero h1 {
+        font-size: 35px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .section {
+        padding: 56px 0;
+      }
+
+      .problem-grid,
+      .benefits-grid,
+      .steps-grid,
+      .teacher-grid,
+      .auth-grid,
+      .search-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-box {
+        padding: 30px 20px;
+      }
+
+      .results-meta {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .modal-content {
+        padding: 22px 17px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-status">
+        <span class="status-dot"></span>
+        Внутренний сервис мониторинга качества преподавания
+      </div>
+      <div>Демо-версия · данные загружены из Excel</div>
+    </div>
+  </div>
+
+  <header>
+    <nav class="container nav">
+      <a class="brand" href="#top">
+        <span class="brand-mark">TF</span>
+        <span>
+          Teaching Feedback Hub
+          <small>Результаты опросов студентов</small>
+        </span>
+      </a>
+
+      <div class="nav-actions">
+        <span class="user-status" id="userStatus">Вход не выполнен</span>
+        <button class="logout-btn" id="logoutButton" type="button">Выйти</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Единая точка доступа к результатам</span>
+          <h1>Результаты обратной связи студентов — без ручных рассылок</h1>
+          <p>
+            Находите преподавателя, просматривайте среднюю оценку и анонимные комментарии
+            студентов в едином внутреннем пространстве.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#directory">Найти преподавателя</a>
+            <a class="btn btn-outline" href="#how-it-works">Как это работает</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Ключевые показатели">
+          <h3>Пример сводки за семестр</h3>
+
+          <div class="hero-stat">
+            <strong>4</strong>
+            <span>карточки<br>в базе</span>
+          </div>
+
+          <div class="hero-stat">
+            <strong>4.48</strong>
+            <span>средняя оценка<br>по опросу из 5</span>
+          </div>
+
+          <div class="hero-stat">
+            <strong>52</strong>
+            <span>анонимных ответов<br>студентов</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Какую задачу решает страница</div>
+          <h2>Сокращает ручную работу и делает результаты доступными в нужный момент</h2>
+          <p>
+            Вместо подготовки десятков отдельных писем результаты опросов размещаются в
+            структурированном каталоге преподавателей.
+          </p>
+        </div>
+
+        <div class="problem-grid">
+          <article class="info-card">
+            <div class="icon">01</div>
+            <h3>Единое размещение</h3>
+            <p>Результаты загружаются в один источник, а не рассылаются по каждому адресу вручную.</p>
+          </article>
+
+          <article class="info-card">
+            <div class="icon">02</div>
+            <h3>Быстрый поиск</h3>
+            <p>Преподаватель, руководитель программы или руководство быстро находят нужную карточку.</p>
+          </article>
+
+          <article class="info-card">
+            <div class="icon">03</div>
+            <h3>Понятный формат</h3>
+            <p>Средняя оценка, число ответов и текстовые отзывы собраны в одном аккуратном представлении.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="audience-strip">
+          <div>
+            <div class="section-kicker" style="color:#a9c7e7;">Для кого</div>
+            <h2>Один сервис для трёх уровней пользователей</h2>
+          </div>
+
+          <div class="audience-tags">
+            <span class="audience-tag">Преподаватели</span>
+            <span class="audience-tag">Руководители образовательных программ</span>
+            <span class="audience-tag">Руководство школы</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Что станет проще</div>
+          <h2>Понятный процесс от результатов опроса до просмотра данных</h2>
+        </div>
+
+        <div class="benefits-grid">
+          <article class="benefit-card">
+            <div class="icon">⌕</div>
+            <h3>Поиск по фамилии</h3>
+            <p>Пользователь сразу переходит к результатам конкретного преподавателя.</p>
+          </article>
+
+          <article class="benefit-card">
+            <div class="icon">★</div>
+            <h3>Средняя оценка</h3>
+            <p>Ключевой показатель виден сразу, без открытия отдельных файлов и писем.</p>
+          </article>
+
+          <article class="benefit-card">
+            <div class="icon">💬</div>
+            <h3>Отзывы студентов</h3>
+            <p>Анонимные текстовые комментарии отображаются в отдельной карточке преподавателя.</p>
+          </article>
+
+          <article class="benefit-card">
+            <div class="icon">▣</div>
+            <h3>Единый стандарт</h3>
+            <p>Все результаты оформлены одинаково и воспринимаются быстрее.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Как это работает</div>
+          <h2>Простой маршрут для администратора и пользователей</h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-number">ШАГ 1</div>
+            <h3>Обработать опрос</h3>
+            <p>Собрать и очистить результаты опроса студентов по качеству преподавания.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-number">ШАГ 2</div>
+            <h3>Загрузить данные</h3>
+            <p>Добавить преподавателя, среднюю оценку, число ответов и анонимные комментарии.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-number">ШАГ 3</div>
+            <h3>Открыть доступ</h3>
+            <p>Пользователи переходят на страницу и находят необходимые результаты самостоятельно.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-number">ШАГ 4</div>
+            <h3>Использовать выводы</h3>
+            <p>Результаты становятся основой для обратной связи и улучшения учебного процесса.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section directory" id="directory">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Каталог результатов</div>
+          <h2>Найдите преподавателя</h2>
+          <p>Введите преподавателя или выберите язык преподавания. Нажмите «Открыть результаты», чтобы увидеть отзывы.</p>
+        </div>
+
+        <div class="auth-panel" id="authPanel">
+          <div class="auth-grid">
+            <div class="field">
+              <label for="roleSelect">Категория пользователя</label>
+              <select id="roleSelect" class="role-select">
+                <option value="teacher">ППС</option>
+                <option value="program">Руков ОП</option>
+                <option value="management">Руков школы</option>
+              </select>
+            </div>
+
+            <div class="field" id="teacherLoginField">
+              <label for="teacherSelect">Пользователь ППС</label>
+              <select id="teacherSelect"></select>
+            </div>
+
+            <button class="auth-login-btn" id="loginButton" type="button">Войти</button>
+          </div>
+          <p class="auth-note">В прототипе вход демонстрационный: ППС видят только свои результаты, руководители получают доступ ко всем данным.</p>
+        </div>
+
+        <div class="search-panel" id="directoryControls" hidden>
+          <div class="field">
+            <label for="searchInput">Фамилия, имя или дисциплина</label>
+            <input id="searchInput" type="search" placeholder="Например: Иванова или Академическое письмо">
+          </div>
+
+          <div class="field">
+            <label for="programFilter">Язык преподавания</label>
+            <select id="programFilter">
+              <option value="all">Все языки</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="ratingFilter">Средняя оценка</label>
+            <select id="ratingFilter">
+              <option value="all">Все оценки</option>
+              <option value="high">4.50 и выше</option>
+              <option value="mid">4.00–4.49</option>
+              <option value="low">Ниже 4.00</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="results-meta">
+          <span id="resultsCount">Найдено: 0</span>
+          <span id="roleMessage">Режим просмотра: преподаватель</span>
+        </div>
+
+        <div class="teacher-grid" id="teacherGrid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container faq-wrap">
+        <div class="section-heading">
+          <div class="section-kicker">Вопросы и ответы</div>
+          <h2>Частые вопросы о работе с результатами</h2>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            <span>Будут ли отзывы студентов отображаться с персональными данными?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Нет. На странице должны размещаться только анонимизированные комментарии, прошедшие проверку на отсутствие персональных данных и некорректных формулировок.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            <span>Можно ли ограничить доступ к разным уровням информации?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Да. В полноценной версии это реализуется через авторизацию: преподаватель видит свои результаты, руководитель программы — данные своей программы, руководство — агрегированную картину.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            <span>Можно ли обновлять данные после каждого семестра?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Да. В этом прототипе данные находятся в массиве JavaScript. В реальном сервисе они могут загружаться из Excel, базы данных или формы администратора.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Результаты доступны тогда, когда они нужны</h2>
+          <p>
+            Найдите преподавателя и откройте его карточку, чтобы увидеть оценку и обратную связь студентов.
+          </p>
+          <a href="#directory" class="btn">Перейти к поиску преподавателя</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Teaching Feedback Hub · внутренний прототип</div>
+      <div>© 2026 · Мониторинг качества преподавания</div>
+    </div>
+  </footer>
+
+  <div class="modal" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose" aria-label="Закрыть окно">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const teachers = [
+      {
+        name: "ППС1",
+        initials: "П1",
+        position: "Преподаватель",
+        program: "Русский",
+        course: "Философия",
+        rating: 3.25,
+        responses: 2,
+        reviews: [
+          "Ничего",
+          "Формат преподавания и экзамены",
+          "Не сказал бы"
+        ]
+      },
+      {
+        name: "ППС1",
+        initials: "П1",
+        position: "Преподаватель",
+        program: "Казахский",
+        course: "Философия",
+        rating: 4.50,
+        responses: 3,
+        reviews: [
+          "Ағай мықты",
+          "Иә",
+          "Много новых знаний, объяснялось интересно.",
+          "Все отлично.",
+          "Да.",
+          "Все хорошо."
+        ]
+      },
+      {
+        name: "ППС2",
+        initials: "П2",
+        position: "Преподаватель",
+        program: "Казахский",
+        course: "Юридический казахский язык I (продвинутый)",
+        rating: 4.52,
+        responses: 26,
+        reviews: [
+          "Әртүрлі практикалық тапсырмаларды жасау маған пайдалырақ болды",
+          "Бәрі жақсы.",
+          "Иә,мұғалім айтарлықтай әсер етті.",
+          "Бәрі дұрыс.",
+          ".",
+          "Нейт"
+        ]
+      },
+      {
+        name: "ППС2",
+        initials: "П2",
+        position: "Преподаватель",
+        program: "Казахский",
+        course: "Казахский язык II: бизнес профиль (продвинутый)",
+        rating: 4.55,
+        responses: 21,
+        reviews: [
+          "Преподаватель очень хороший",
+          "Ораторское мастерство",
+          "Да",
+          "Қарлығаш апай білім мен тәрбиені қатар бергені ұнайды. Мұғалімнің мықты маман иесі екені көрініп тұр, АҚШ-та көріп, білгенімен бөліскені сабақты қызығырақ етеді",
+          "Бәрі керемет",
+          "Иә"
+        ]
+      }
+    ];
+
+    const roleSelect = document.getElementById("roleSelect");
+    const roleMessage = document.getElementById("roleMessage");
+    const userStatus = document.getElementById("userStatus");
+    const authPanel = document.getElementById("authPanel");
+    const teacherLoginField = document.getElementById("teacherLoginField");
+    const teacherSelect = document.getElementById("teacherSelect");
+    const loginButton = document.getElementById("loginButton");
+    const logoutButton = document.getElementById("logoutButton");
+    const directoryControls = document.getElementById("directoryControls");
+    const searchInput = document.getElementById("searchInput");
+    const programFilter = document.getElementById("programFilter");
+    const ratingFilter = document.getElementById("ratingFilter");
+    const teacherGrid = document.getElementById("teacherGrid");
+    const resultsCount = document.getElementById("resultsCount");
+    const resultModal = document.getElementById("resultModal");
+    const modalBody = document.getElementById("modalBody");
+    const modalClose = document.getElementById("modalClose");
+
+    const roles = {
+      teacher: "ППС",
+      program: "Руков ОП",
+      management: "Руков школы"
+    };
+
+    let currentUser = null;
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function getPrograms() {
+      return [...new Set(teachers.map(teacher => teacher.program))].sort();
+    }
+
+    function getTeacherNames() {
+      return [...new Set(teachers.map(teacher => teacher.name))].sort();
+    }
+
+    function populatePrograms() {
+      getPrograms().forEach(program => {
+        const option = document.createElement("option");
+        option.value = program;
+        option.textContent = program;
+        programFilter.appendChild(option);
+      });
+    }
+
+    function populateTeacherLogin() {
+      teacherSelect.innerHTML = getTeacherNames().map(name => (
+        `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`
+      )).join("");
+    }
+
+    function canAccessTeacher(teacher) {
+      if (!currentUser) return false;
+      if (currentUser.role === "teacher") return teacher.name === currentUser.teacherName;
+      return true;
+    }
+
+    function getVisibleTeachers() {
+      return teachers.filter(canAccessTeacher);
+    }
+
+    function getFilteredTeachers() {
+      const searchTerm = searchInput.value.trim().toLowerCase();
+      const selectedProgram = programFilter.value;
+      const selectedRating = ratingFilter.value;
+
+      return getVisibleTeachers().filter(teacher => {
+        const searchableText = `${teacher.name} ${teacher.course} ${teacher.position}`.toLowerCase();
+
+        const matchesSearch = searchableText.includes(searchTerm);
+        const matchesProgram = selectedProgram === "all" || teacher.program === selectedProgram;
+
+        let matchesRating = true;
+        if (selectedRating === "high") matchesRating = teacher.rating >= 4.5;
+        if (selectedRating === "mid") matchesRating = teacher.rating >= 4 && teacher.rating < 4.5;
+        if (selectedRating === "low") matchesRating = teacher.rating < 4;
+
+        return matchesSearch && matchesProgram && matchesRating;
+      });
+    }
+
+    function ratingColor(rating) {
+      if (rating >= 4.5) return "var(--accent)";
+      if (rating >= 4) return "var(--blue)";
+      return "var(--warning)";
+    }
+
+    function getRoleMessage() {
+      if (!currentUser) return "Войдите, чтобы увидеть результаты";
+      if (currentUser.role === "teacher") {
+        return `Доступ: ${roles[currentUser.role]} · ${currentUser.teacherName}`;
+      }
+
+      return `Доступ: ${roles[currentUser.role]} · все данные`;
+    }
+
+    function updateAuthView() {
+      const isLoggedIn = Boolean(currentUser);
+
+      authPanel.hidden = isLoggedIn;
+      directoryControls.hidden = !isLoggedIn;
+      logoutButton.classList.toggle("visible", isLoggedIn);
+      userStatus.textContent = isLoggedIn ? getRoleMessage() : "Вход не выполнен";
+      roleMessage.textContent = getRoleMessage();
+      teacherLoginField.hidden = roleSelect.value !== "teacher";
+    }
+
+    function login() {
+      const role = roleSelect.value;
+
+      currentUser = {
+        role,
+        teacherName: role === "teacher" ? teacherSelect.value : null
+      };
+
+      searchInput.value = "";
+      programFilter.value = "all";
+      ratingFilter.value = "all";
+      updateAuthView();
+      renderTeachers();
+    }
+
+    function logout() {
+      currentUser = null;
+      closeModal();
+      updateAuthView();
+      renderTeachers();
+    }
+
+    function renderTeachers() {
+      if (!currentUser) {
+        resultsCount.textContent = "Войдите для просмотра результатов";
+        teacherGrid.innerHTML = `
+          <div class="empty-state">
+            Выберите категорию пользователя и выполните вход. После этого каталог покажет только доступные данные.
+          </div>
+        `;
+        return;
+      }
+
+      const filteredTeachers = getFilteredTeachers();
+      resultsCount.textContent = `Найдено: ${filteredTeachers.length}`;
+
+      if (filteredTeachers.length === 0) {
+        teacherGrid.innerHTML = `
+          <div class="empty-state">
+            По вашему запросу преподаватели не найдены. Попробуйте изменить фамилию или фильтры.
+          </div>
+        `;
+        return;
+      }
+
+      teacherGrid.innerHTML = filteredTeachers.map((teacher, index) => `
+        <article class="teacher-card">
+          <div class="teacher-top">
+            <div class="avatar">${escapeHtml(teacher.initials)}</div>
+            <div>
+              <h3 class="teacher-name">${escapeHtml(teacher.name)}</h3>
+              <p class="teacher-role">${escapeHtml(teacher.position)}</p>
+              <p class="teacher-course">${escapeHtml(teacher.course)}</p>
+            </div>
+          </div>
+
+          <div class="rating-row">
+            <div class="rating-value">${teacher.rating.toFixed(2)}</div>
+            <div class="rating-label">средняя оценка<br>из 5.00</div>
+          </div>
+
+          <div class="progress">
+            <span style="width: ${teacher.rating * 20}%; background: ${ratingColor(teacher.rating)};"></span>
+          </div>
+
+          <div class="card-footer">
+            <span class="responses">${teacher.responses} ответов студентов</span>
+            <button class="view-btn" data-index="${teachers.indexOf(teacher)}">Открыть результаты</button>
+          </div>
+        </article>
+      `).join("");
+
+      document.querySelectorAll(".view-btn").forEach(button => {
+        button.addEventListener("click", () => openTeacherModal(Number(button.dataset.index)));
+      });
+    }
+
+    function openTeacherModal(index) {
+      const teacher = teachers[index];
+
+      if (!teacher || !canAccessTeacher(teacher)) return;
+
+      modalBody.innerHTML = `
+        <div class="modal-header">
+          <h3 id="modalTitle">${escapeHtml(teacher.name)}</h3>
+          <p>${escapeHtml(teacher.position)} · ${escapeHtml(teacher.program)} · ${escapeHtml(teacher.course)}</p>
+        </div>
+
+        <div class="modal-stat">
+          <strong>${teacher.rating.toFixed(2)}</strong>
+          <span>средняя оценка из 5.00<br>${teacher.responses} ответов студентов</span>
+        </div>
+
+        <h4 style="margin: 0 0 12px; color: var(--navy);">Анонимные отзывы студентов</h4>
+
+        <div class="review-list">
+          ${teacher.reviews.map(review => `<div class="review">“${escapeHtml(review)}”</div>`).join("")}
+        </div>
+
+        <div class="privacy-note">
+          В демонстрационной версии отзывы приведены в качестве примера. Перед публикацией реальных результатов следует обеспечить анонимизацию и соблюдение внутренних правил работы с обратной связью.
+        </div>
+      `;
+
+      resultModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      resultModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    [searchInput, programFilter, ratingFilter].forEach(element => {
+      element.addEventListener("input", renderTeachers);
+      element.addEventListener("change", renderTeachers);
+    });
+
+    roleSelect.addEventListener("change", () => {
+      updateAuthView();
+    });
+
+    loginButton.addEventListener("click", login);
+    logoutButton.addEventListener("click", logout);
+
+    document.querySelectorAll(".faq-question").forEach(question => {
+      question.addEventListener("click", () => {
+        const item = question.parentElement;
+        const icon = question.querySelector("span:last-child");
+
+        document.querySelectorAll(".faq-item").forEach(otherItem => {
+          if (otherItem !== item) {
+            otherItem.classList.remove("active");
+            otherItem.querySelector("span:last-child").textContent = "+";
+          }
+        });
+
+        item.classList.toggle("active");
+        icon.textContent = item.classList.contains("active") ? "−" : "+";
+      });
+    });
+
+    modalClose.addEventListener("click", closeModal);
+
+    resultModal.addEventListener("click", event => {
+      if (event.target === resultModal) closeModal();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeModal();
+    });
+
+    populatePrograms();
+    populateTeacherLogin();
+    updateAuthView();
+    renderTeachers();
+  </script>
+</body>
+</html>
